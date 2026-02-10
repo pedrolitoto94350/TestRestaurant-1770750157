@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestRestaurant-1770750157 - Entreprise</title>
+    <meta name="description" content="Site professionnel pour votre entreprise">
+    <style>
+        /* RESET & BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* HEADER */
+        header { background: linear-gradient(135deg, #0ea5e9, #0369a1); color: white; padding: 2rem 0; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; }
+        .nav-links a { color: white; margin-left: 2rem; text-decoration: none; font-weight: 500; }
+        .nav-links a:hover { text-decoration: underline; }
+        
+        /* HERO */
+        .hero { text-align: center; padding: 6rem 0; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200'); background-size: cover; color: white; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1.5rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.3rem; opacity: 0.9; max-width: 700px; margin: 0 auto 3rem; }
+        .btn { display: inline-block; background: #0ea5e9; color: white; padding: 1.2rem 2.5rem; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 1.1rem; transition: all 0.3s; border: 2px solid #0ea5e9; }
+        .btn:hover { background: transparent; transform: translateY(-3px); }
+        
+        /* SERVICES */
+        .services { padding: 5rem 0; background: #f8fafc; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #0369a1; }
+        .section-subtitle { text-align: center; max-width: 700px; margin: 0 auto 4rem; color: #64748b; font-size: 1.1rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
+        .service-card { background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); transition: transform 0.3s; }
+        .service-card:hover { transform: translateY(-10px); }
+        .service-icon { font-size: 3rem; margin-bottom: 1.5rem; }
+        .service-card h3 { color: #0369a1; margin-bottom: 1rem; font-size: 1.4rem; }
+        
+        /* GALLERY */
+        .gallery { padding: 5rem 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; height: 250px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; transform: translateY(100%); transition: transform 0.3s; }
+        .gallery-item:hover .gallery-caption { transform: translateY(0); }
+        
+        /* CONTACT */
+        .contact { padding: 5rem 0; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); }
+        .contact-form { max-width: 600px; margin: 0 auto; background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: #0369a1; font-weight: 500; }
+        .form-control { width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; transition: border-color 0.3s; }
+        .form-control:focus { outline: none; border-color: #0ea5e9; }
+        .contact-info { text-align: center; margin-top: 3rem; }
+        .contact-info p { margin: 0.5rem 0; font-size: 1.1rem; }
+        
+        /* FOOTER */
+        footer { background: #1e293b; color: white; padding: 4rem 0; text-align: center; }
+        .footer-logo { font-size: 2rem; font-weight: bold; margin-bottom: 1.5rem; }
+        
+        /* BACK TO TOP */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #0ea5e9;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { background: #0369a1; transform: translateY(-3px); }
+        
+        /* RESPONSIVE */
+        @media (min-width: 1200px) {
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        
+        @media (min-width: 768px) and (max-width: 1199px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 767px) {
+            .hero h1 { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            nav { flex-direction: column; gap: 1.5rem; }
+            .nav-links a { margin: 0 0.5rem; }
+            .services-grid, .gallery-grid { grid-template-columns: 1fr; }
+            .contact-form { padding: 2rem; }
+            .gallery-item { height: 200px; }
+            .back-to-top { width: 45px; height: 45px; bottom: 20px; right: 20px; font-size: 20px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .section-title { font-size: 1.6rem; }
+            .service-card, .contact-form { padding: 1.5rem; }
+            .gallery-item { height: 180px; }
+            .back-to-top { width: 40px; height: 40px; bottom: 15px; right: 15px; font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">TestRestaurant-1770750157</div>
+                <div class="nav-links">
+                    <a href="#services">Services</a>
+                    <a href="#gallery">Réalisations</a>
+                    <a href="#contact">Contact</a>
+                    <a href="#devis" class="btn" style="padding: 0.8rem 1.5rem; margin-left: 1rem;">Devis Gratuit</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Entreprise Professionnel</h1>
+                <p>Expertise professionnelle et qualité de service pour répondre à tous vos besoins.</p>
+                <a href="#contact" class="btn">Demander un devis gratuit</a>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <h2 class="section-title">Nos Services</h2>
+                <p class="section-subtitle">Des solutions adaptées à chaque projet, avec un accompagnement personnalisé.</p>
+                <div class="services-grid">
+                    
+                    <div class="service-card">
+                        <div class="service-icon">🔧</div>
+                        <h3>Service Professionnel 1</h3>
+                        <p>Description détaillée de notre premier service professionnel.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Service Professionnel 2</h3>
+                        <p>Description détaillée de notre deuxième service professionnel.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🪜</div>
+                        <h3>Service Professionnel 3</h3>
+                        <p>Description détaillée de notre troisième service professionnel.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🪞</div>
+                        <h3>Service Professionnel 4</h3>
+                        <p>Description détaillée de notre quatrième service professionnel.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="gallery">
+            <div class="container">
+                <h2 class="section-title">Nos Réalisations</h2>
+                <p class="section-subtitle">Découvrez quelques-unes de nos réalisations professionnelles.</p>
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 1">
+                        <div class="gallery-caption">Réalisation professionnelle 1</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 2">
+                        <div class="gallery-caption">Réalisation professionnelle 2</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 3">
+                        <div class="gallery-caption">Réalisation professionnelle 3</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 4">
+                        <div class="gallery-caption">Réalisation professionnelle 4</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 5">
+                        <div class="gallery-caption">Réalisation professionnelle 5</div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=600" alt="Projet professionnel 6">
+                        <div class="gallery-caption">Réalisation professionnelle 6</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2 class="section-title">Contactez-nous</h2>
+                <p class="section-subtitle">Un projet ? Une question ? Notre équipe est à votre écoute.</p>
+                
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Votre nom *</label>
+                            <input type="text" id="name" class="form-control" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Votre email *</label>
+                            <input type="email" id="email" class="form-control" placeholder="votre@email.fr" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Votre téléphone</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="01 23 45 67 89">
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Service intéressé</label>
+                            <select id="service" class="form-control">
+                                <option value="">Sélectionnez un service</option>
+                                <option value="service1">Service Professionnel 1</option>
+                                <option value="service2">Service Professionnel 2</option>
+                                <option value="service3">Service Professionnel 3</option>
+                                <option value="service4">Service Professionnel 4</option>
+                                <option value="autre">Autre projet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Votre message *</label>
+                            <textarea id="message" class="form-control" rows="5" placeholder="Décrivez votre projet..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">
+                            Envoyer la demande de devis
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <p>📞 <strong>01 23 45 67 89</strong></p>
+                    <p>✉️ <strong>contact@entreprise.fr</strong></p>
+                    <p>📍 <strong>Intervention dans toute la région</strong></p>
+                    <p>🕒 <strong>Lun-Ven: 8h-19h | Sam: 9h-17h</strong></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">TestRestaurant-1770750157</div>
+            <p>Entreprise professionnelle dédiée à l'excellence du service.</p>
+            <p style="margin-top: 2rem; opacity: 0.8;">© 2026 TestRestaurant-1770750157 - Tous droits réservés</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.6;">
+                Site développé avec le Site-Builder CLI
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Formulaire de contact
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            const serviceText = service ? document.getElementById('service').options[document.getElementById('service').selectedIndex].text : 'Non spécifié';
+            
+            const message = `Merci ${name} ! Votre demande pour "${serviceText}" a été envoyée. 
+            Notre équipe vous contactera dans les 24h pour discuter de votre projet.`;
+            
+            alert(message);
+            this.reset();
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Smooth scroll pour navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Back to Top Button
+        const backToTopButton = document.createElement('button');
+        backToTopButton.className = 'back-to-top';
+        backToTopButton.innerHTML = '↑';
+        backToTopButton.setAttribute('aria-label', 'Retour en haut de la page');
+        backToTopButton.setAttribute('title', 'Retour en haut');
+        document.body.appendChild(backToTopButton);
+        
+        // Show/hide button on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        // Smooth scroll to top when clicked
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
